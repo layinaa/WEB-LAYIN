@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festival Nusantara</title>
+        <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: #2c3e50;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
+            border-radius: 15px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(45deg, #ff6b6b, #ffa726);
+            border-radius: 15px;
+            margin-bottom: 40px;
+            color: white;
+        }
+        
+        header h1 {
+            font-size: 3.2em;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav {
+            background: linear-gradient(45deg, #ff5252, #ff4081);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px 25px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-3px);
+        }
+        
+        main {
+            padding: 30px 0;
+        }
+        
+        .breadcrumb {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.9em;
+        }
+        
+        .breadcrumb a {
+            color: #ff6b6b;
+            text-decoration: none;
+        }
+        
+        .article-section {
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .article-section h2 {
+            color: #ff6b6b;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            border-bottom: 4px solid #ffd54f;
+            padding-bottom: 15px;
+        }
+        
+        .article-header {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            align-items: center;
+        }
+        
+        .article-header img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 5px solid #ffd54f;
+        }
+        
+        .article-content {
+            flex: 1;
+        }
+        
+        .feature-list {
+            background: linear-gradient(45deg, #ffecb3, #fff9c4);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .feature-list h4 {
+            color: #ff6b6b;
+            margin-bottom: 15px;
+        }
+        
+        .feature-list ul {
+            list-style: none;
+        }
+        
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #ffe082;
+        }
+        
+        .feature-list li:before {
+            content: "🎉";
+            margin-right: 10px;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(45deg, #bbdefb, #e3f2fd);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid #2196f3;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .gallery img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(45deg, #ff6b6b, #ff5252);
+            color: white;
+            border-radius: 15px;
+            margin-top: 50px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #ff6b6b, #ff4081);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .quote {
+            font-style: italic;
+            color: #666;
+            border-left: 4px solid #ff6b6b;
+            padding-left: 20px;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .article-header {
+                flex-direction: column;
+            }
+            
+            .article-header img {
+                width: 100%;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Artikel</h1>
+            <p>Menjelajahi Keindahan dan Makna Festival Nusantara</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="artikel.html">Artikel Festival</a></li>
+                <li><a href="profil.html">Profil Pembuat</a></li>
+            </ul>
+        </nav>
+        <main>
+            <div class="breadcrumb">
+                <a href="index.html">Beranda</a> > <strong>Artikel Festival</strong>
+            </div>
+
+            <article id="erau" class="article-section">
+                <h2>Festival Semarang</h2>
+                <div class="article-header">
+                    <img src="ya.jpg">
+                    <div class="article-content">
+                        <h3>Festival di Semarang adalah</h3>
+                        <p>Festival di Semarang adalah <strong>berbagai perayaan budaya, kuliner, seni, dan tradisi yang rutin digelar setiap tahun maupun pada momen khusus.</strong> Festival ini biasanya melibatkan masyarakat, seniman, dan wisatawan untuk melestarikan sekaligus mempromosikan budaya kota Semarang.</p>
+                    </div>
+                </div>
+
+                                 <h3>Signifikansi Budaya</h3>
+                <p>Signifikansi budaya festival di Semarang <em>sangat besar</em>  di antaranya sebagai<strong>sarana pelestarian dan revitalisasi budaya lokal dan etnis, penguatan identitas lokal, promosi pariwisata dan ekonomi kreatif melalui atraksi unik dan kuliner, serta penguatan toleransi dan kebersamaan melalui akulturasi berbagai budaya dan agama.</strong> sarana pelestarian dan revitalisasi budaya lokal dan etnis, penguatan identitas lokal, promosi pariwisata dan ekonomi kreatif melalui atraksi unik dan kuliner, serta penguatan toleransi dan kebersamaan melalui akulturasi berbagai budaya dan agama. <em> Kearifan lokal</em> dan menjadi platform pertukaran budaya antar daerah dan internasional.</p>
+                <div class="highlight-box">
+                    <p><em>"Festival menjadi media penting untuk menyampaikan dan membagikan nilai-nilai budaya kepada masyarakat luas, termasuk generasi muda. "</em></p>
+                </div>
+                <div class="gallery">
+                    <img src="66c4956d55aec.jpg">
+                    <img src="5652dd4f-2398-44f1-ab89-df907dc1e913.jpg">
+                    <img src="Pembukaan-Festival-Kota-Lama-Semarang-2023-070923-mz-3.jpg">
+                </div>
+            </article>
+
+                <div class="feature-list">
+                    <h4>🎪 Aktivitas Utama Festival di Semarang:</h4>
+                    <ul>
+                        <li>Dugderan Festival</li>
+                        <li>Festival Kota Lama</li>
+                        <li>Semarang Night Carnival</li>
+                        <li>Jateng Fair</li>
+                        <li>Imlek Festival</li>
+                    </ul>
+                </div>
+
+                 <div class="article-header">
+        <img src="dugderan.jpeg" alt="Festival Dugderan">
+        <div class="article-content">
+            <h3>🎆 Festival Dugderan</h3>
+            <p>Festival Dugderan merupakan tradisi khas Kota Semarang yang diadakan menjelang 
+            bulan Ramadan. Puncak acaranya adalah karnaval budaya dengan ikon 
+            <strong>Warak Ngendog</strong>, sebuah makhluk mitos yang melambangkan 
+            keberagaman budaya masyarakat Semarang.</p>
+        </div>
+    </div>
+
+    <div class="article-header">
+        <img src="festival kotlam.png" alt="Festival Kota Lama">
+        <div class="article-content">
+            <h3>🏛️ Festival Kota Lama</h3>
+            <p>Festival Kota Lama digelar di kawasan bersejarah Kota Lama Semarang. 
+            Acara ini menampilkan seni, pameran budaya, kuliner, dan pertunjukan musik. 
+            Festival ini menjadi ajang masyarakat untuk menikmati keindahan arsitektur 
+            kolonial sekaligus melestarikan kawasan heritage Semarang.</p>
+        </div>
+    </div>
+
+    <div class="article-header">
+        <img src="smg night carnival.jpg" alt="Semarang Night Carnival">
+        <div class="article-content">
+            <h3>🌟 Semarang Night Carnival</h3>
+            <p>Semarang Night Carnival adalah parade malam dengan kostum meriah yang penuh 
+            dengan lampu dan kreativitas. Acara ini menampilkan seni, musik, dan tarian 
+            dengan tema berbeda setiap tahunnya, menjadikannya salah satu festival 
+            paling ditunggu di Kota Semarang.</p>
+        </div>
+    </div>
+
+    <div class="article-header">
+        <img src="jateng fair.jpeg" alt="Jateng Fair">
+        <div class="article-content">
+            <h3>🎡 Jateng Fair</h3>
+            <p>Jateng Fair adalah pameran tahunan terbesar di Jawa Tengah yang biasanya 
+            digelar di PRPP (Pusat Rekreasi dan Promosi Pembangunan). 
+            Acara ini menghadirkan konser musik, wahana permainan, bazar UMKM, dan kuliner khas Jawa Tengah. 
+            Jateng Fair selalu dipadati pengunjung karena suasananya yang meriah.</p>
+        </div>
+    </div>
+
+
+    <div class="article-header">
+        <img src="imlek.jpeg" alt="Imlek Festival Semarang">
+        <div class="article-content">
+            <h3>🧧 Imlek Festival</h3>
+             <p>Imlek Festival di Semarang biasanya dipusatkan di kawasan Pecinan. 
+             Festival ini dimeriahkan dengan lampion warna-warni, barongsai, liong, 
+             serta bazar kuliner khas Tionghoa. 
+             Suasana malam Imlek menjadi semakin indah dengan ribuan lampion yang menerangi jalan.</p>
+         </div>
+     </div>
+
+                     <h3>Makna Filosofis</h3>
+                <p class="quote">"Makna filosofis berbagai festival di Semarang berpusat pada pelestarian dan regenerasi budaya, dengan Festival Kota Lama sebagai contoh utama yang mengajak pengunjung bernostalgia, melihat perkembangan kini, dan melestarikan warisan untuk masa depan agar menjadi destinasi kelas dunia. Festival lain seperti Dugderan merefleksikan harapan akan kesejahteraan dan melestarikan tradisi menyambut Ramadhan melalui simbol akulturasi budaya seperti Warak Ngendog. "</p>
+                <p>Festival ini mengajarkan nilai-nilai <strong>perdamaian, persatuan, dan penghormatan</strong> terhadap perbedaan. Setiap tahun, festival ini menarik ribuan pengunjung baik domestik maupun mancanegara.</p><br>
+
+
+                <a href="index.html" class="btn">Kembali ke Beranda</a>
+            </article>
+        </main>
+
+        <footer>
+            <p>© 2024 Festival Nusantara.</p>
+        </footer>
+    </div>
+    </body>
+</html>
